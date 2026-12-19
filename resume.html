@@ -6,13 +6,16 @@
   <title>Resume - Kittiphat Yasen | Project Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --navy: #0f2537;
       --navy-soft: #1a3a54;
-      --accent: #c89b3c;
-      --accent-bg: #fdf6e7;
+      --accent: #3b82f6;
+      --accent-2: #22d3ee;
+      --accent-ink: #1d4ed8;
+      --accent-bg: #eff6ff;
+      --accent-line: #bfdbfe;
       --text: #1e293b;
       --muted: #475569;
       --light-muted: #64748b;
@@ -29,7 +32,7 @@
     }
 
     body {
-      font-family: 'IBM Plex Sans Thai', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Anuphan', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg-outer);
       color: var(--text);
       line-height: 1.62;
@@ -98,14 +101,41 @@
 
     /* Page 1 Header */
     .hero-header {
-      background: linear-gradient(115deg, #fdf6e3 0%, #f7e9c8 55%, #efd9a6 100%);
-      color: var(--navy);
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 88% 12%, rgba(34, 211, 238, 0.22) 0%, transparent 38%),
+        radial-gradient(circle at 62% 120%, rgba(59, 130, 246, 0.30) 0%, transparent 45%),
+        linear-gradient(120deg, #0b1220 0%, #0f1f35 55%, #13294a 100%);
+      color: #fff;
       padding: 16px 28px 0;
       display: flex;
       align-items: center;
       gap: 24px;
-      border-bottom: 3px solid var(--accent);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
+
+    .hero-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+
+    .hero-header::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+    }
+
+    .hero-header > * { position: relative; z-index: 1; }
 
     .avatar-wrap {
       width: 160px;
@@ -123,7 +153,7 @@
       height: auto;
       margin-top: -12px;
       display: block;
-      filter: drop-shadow(0 8px 10px rgba(15, 37, 55, 0.18));
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
     }
 
     .hero-info {
@@ -136,16 +166,21 @@
       font-weight: 700;
       line-height: 1.2;
       letter-spacing: -0.4px;
-      color: var(--navy);
+      color: #fff;
     }
 
-    .hero-name-th span { color: var(--accent); }
+    .hero-name-th span {
+      background: linear-gradient(90deg, #60a5fa 0%, var(--accent-2) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
 
     .hero-name-en {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Space Grotesk', 'Anuphan', sans-serif;
       font-size: 14.5px;
       font-weight: 600;
-      color: var(--light-muted);
+      color: #94a3b8;
       letter-spacing: 3px;
       text-transform: uppercase;
       margin-top: 2px;
@@ -156,10 +191,10 @@
       margin-top: 8px;
       padding: 3px 14px;
       border-radius: 999px;
-      background: var(--accent-bg);
-      border: 1px solid #f0dca8;
-      color: #8f6815;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      color: #bfdbfe;
+      font-family: 'Space Grotesk', 'Anuphan', sans-serif;
       font-size: 12.5px;
       font-weight: 700;
       letter-spacing: 0.6px;
@@ -172,7 +207,7 @@
       margin-top: 12px;
       font-size: 13.8px;
       font-weight: 500;
-      color: var(--text);
+      color: #e2e8f0;
       line-height: 1.5;
     }
 
@@ -190,7 +225,8 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--accent);
+      background: var(--accent-2);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18);
     }
 
     /* Page 1 Body Grid */
@@ -201,8 +237,8 @@
     }
 
     .left-col {
-      background: #fbf6ea;
-      border-right: 1px solid #efe3c6;
+      background: #f8fafc;
+      border-right: 1px solid var(--border);
       padding: 20px 18px;
       display: flex;
       flex-direction: column;
@@ -217,7 +253,7 @@
     }
 
     .side-block h3 {
-      font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Thai', sans-serif;
+      font-family: 'Space Grotesk', 'Anuphan', sans-serif;
       font-size: 12.5px;
       font-weight: 700;
       text-transform: uppercase;
@@ -254,10 +290,10 @@
     }
     .edu-card:last-child { margin-bottom: 0; }
     .edu-year {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Space Grotesk', 'Anuphan', sans-serif;
       font-size: 11px;
       font-weight: 700;
-      color: #8f6815;
+      color: var(--accent-ink);
       background: var(--accent-bg);
       display: inline-block;
       padding: 1px 7px;
@@ -318,7 +354,7 @@
 
     /* Section Headings */
     .sec-title {
-      font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Thai', sans-serif;
+      font-family: 'Space Grotesk', 'Anuphan', sans-serif;
       font-size: 14.5px;
       font-weight: 700;
       color: var(--navy);
@@ -335,7 +371,7 @@
     .sec-title .sec-sub {
       font-size: 11.5px;
       font-weight: 600;
-      color: #8f6815;
+      color: var(--accent-ink);
       text-transform: none;
     }
 
@@ -365,9 +401,9 @@
     }
 
     .kpi-num {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Space Grotesk', 'Anuphan', sans-serif;
       font-size: 16px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--navy);
     }
 
@@ -405,7 +441,7 @@
     }
 
     .exp-role {
-      font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Thai', sans-serif;
+      font-family: 'Space Grotesk', 'Anuphan', sans-serif;
       font-size: 12px;
       font-weight: 700;
       color: #1e40af;
@@ -415,9 +451,9 @@
     .exp-period {
       font-size: 11.5px;
       font-weight: 600;
-      color: #8f6815;
+      color: var(--accent-ink);
       background: var(--accent-bg);
-      border: 1px solid #f0dca8;
+      border: 1px solid var(--accent-line);
       padding: 2px 10px;
       border-radius: 999px;
       white-space: nowrap;
@@ -448,18 +484,30 @@
 
     /* Page 2 Layout */
     .page2-header {
-      background: linear-gradient(115deg, #fdf6e3 0%, #f7e9c8 100%);
-      color: var(--navy);
+      position: relative;
+      background: linear-gradient(120deg, #0b1220 0%, #0f1f35 55%, #13294a 100%);
+      color: #e2e8f0;
       padding: 12px 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 3px solid var(--accent);
       font-size: 13px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
 
+    .page2-header::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+    }
+
+    .page2-header strong { color: #fff; }
+
     .page2-header strong {
-      font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Thai', sans-serif;
+      font-family: 'Space Grotesk', 'Anuphan', sans-serif;
       letter-spacing: 0.4px;
     }
 
@@ -496,6 +544,7 @@
     }
 
     @media print {
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       body { background: none; }
       .action-bar { display: none !important; }
       .pages-container { padding: 0; gap: 0; }
@@ -518,7 +567,7 @@
 </head>
 <body>
   <div class="action-bar">
-    <a class='btn btn-secondary' href='/portfolio'>ดู Portfolio ผลงาน</a>
+    <a class="btn btn-secondary" href="portfolio.html">ดู Portfolio ผลงาน</a>
     <button class="btn btn-primary" onclick="window.print()">พิมพ์ / บันทึกเป็น PDF (3 หน้า A4)</button>
   </div>
 
