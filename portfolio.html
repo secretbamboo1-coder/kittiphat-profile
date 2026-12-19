@@ -713,7 +713,7 @@
     ];
     const grid = document.getElementById('grid');
     const modal = document.getElementById('modal');
-    const specsOf = p => [p.type, p.area !== '-' && p.units !== '-' ? p.area + ' • ' + p.units : '', p.price, p.budget !== '-' ? p.budget : ''].filter(Boolean);
+    const specsOf = p => [p.type, [p.area, p.units].filter(v => v && v !== '-').join(' • '), p.price, p.budget !== '-' ? p.budget : ''].filter(Boolean);
 
     function render(f = 'all') {
       const list = projects.filter(p => f === 'all' ? true : (f === 'Precast' || f === 'Conventional') ? p.system.includes(f) : p.key === f);
