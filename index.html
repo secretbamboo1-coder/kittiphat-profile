@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio - Kittiphat Yasen | Project Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0e1b27;
+      --ink-2: #3b4b5a;
+      --mute: #6b7b8a;
+      --line: #e6e1d8;
+      --paper: #faf8f4;
+      --card: #ffffff;
+      --navy: #0f2537;
+      --gold: #c89b3c;
+      --gold-soft: #f6ecd3;
+      --r: 20px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'IBM Plex Sans Thai', 'Plus Jakarta Sans', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+
+    /* Nav */
+    .nav {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(250, 248, 244, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+    .logo { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; letter-spacing: 0.5px; font-size: 17px; }
+    .logo i { font-style: normal; color: var(--gold); }
+    .nav-links { display: flex; align-items: center; gap: 6px; }
+    .nav-links a {
+      padding: 8px 14px; border-radius: 999px; font-size: 14.5px; font-weight: 500; color: var(--ink-2);
+      transition: background .15s, color .15s;
+    }
+    .nav-links a:hover { background: #efeadf; color: var(--ink); }
+    .nav-links a.cta { background: var(--navy); color: #fff; font-weight: 600; margin-left: 6px; }
+    .nav-links a.cta:hover { background: #17364f; }
+
+    /* Hero */
+    .hero { padding: 20px 0 8px; }
+    .hero-grid { display: grid; grid-template-columns: 7fr 4fr; gap: 40px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13.5px; font-weight: 600; color: #8a6416;
+      background: var(--gold-soft); padding: 6px 14px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+    .hero h1 {
+      font-size: clamp(40px, 5.4vw, 68px); line-height: 1.08; font-weight: 700; letter-spacing: -1.2px; margin-bottom: 12px;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero .role { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 600; color: var(--mute); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 14px; }
+    .hero p.lead { font-size: 18px; line-height: 1.75; color: var(--ink-2); max-width: 760px; margin-bottom: 20px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 13px 24px; border-radius: 999px;
+      font-family: inherit; font-size: 15.5px; font-weight: 600; cursor: pointer; border: 1.5px solid var(--navy);
+      transition: transform .15s, box-shadow .15s, background .15s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(15,37,55,.16); }
+    .btn.fill { background: var(--navy); color: #fff; }
+    .btn.line { background: transparent; color: var(--navy); }
+    .contact-row { display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 15px; color: var(--ink-2); }
+    .contact-row b { color: var(--ink); font-weight: 600; margin-right: 6px; }
+
+    .hero-photo {
+      position: relative; height: 400px;
+      overflow: visible; display: flex; align-items: flex-end; justify-content: center;
+    }
+    .hero-photo img { position: relative; height: 100%; width: auto; max-width: 100%; object-fit: contain; display: block; filter: drop-shadow(0 18px 24px rgba(15,37,55,.22)); }
+    .hero-photo .tag {
+      position: absolute; left: 0; bottom: 18px; z-index: 2; background: rgba(255,255,255,.96); color: var(--ink);
+      border: 1px solid var(--line); box-shadow: 0 8px 20px rgba(15,37,55,.1);
+      font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 12px; line-height: 1.4;
+    }
+    .hero-photo .tag small { display: block; font-weight: 400; color: var(--mute); }
+
+    /* Bento stats */
+    .bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 24px 0 0; }
+    .stat {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 22px 24px;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .stat:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(15,37,55,.08); }
+    .stat .n { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 40px; font-weight: 800; line-height: 1.1; color: var(--navy); }
+    .stat .n em { font-style: normal; color: var(--gold); font-size: 26px; }
+    .stat .l { font-size: 14.5px; color: var(--mute); margin-top: 6px; }
+
+    /* Section */
+    section { padding: 64px 0 0; }
+    .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 34px; flex-wrap: wrap; }
+    .sec-head .kicker { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 2.4px; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; }
+    .sec-head h2 { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.2; font-weight: 700; letter-spacing: -.5px; }
+    .sec-head p { color: var(--mute); max-width: 460px; font-size: 15.5px; }
+
+    /* Timeline */
+    .timeline { position: relative; display: flex; flex-direction: column; gap: 18px; padding-left: 34px; }
+    .timeline::before { content: ""; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+    .t-item {
+      position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
+      padding: 24px 28px; display: grid; grid-template-columns: 76px 1fr 180px; gap: 22px; align-items: start;
+      transition: box-shadow .2s, border-color .2s;
+    }
+    .t-item:hover { box-shadow: 0 14px 30px rgba(15,37,55,.08); border-color: #d8d0bf; }
+    .t-item::before {
+      content: ""; position: absolute; left: -29px; top: 32px; width: 14px; height: 14px; border-radius: 50%;
+      background: var(--paper); border: 3px solid var(--gold);
+    }
+    .t-logo { width: 76px; height: 76px; border-radius: 16px; border: 1px solid var(--line); background: #fff; padding: 8px; object-fit: contain; }
+    .t-body h3 { font-size: 19px; font-weight: 700; line-height: 1.4; margin-bottom: 4px; }
+    .t-role { display: inline-block; font-size: 13.5px; font-weight: 600; color: #1e40af; background: #e8efff; padding: 2px 12px; border-radius: 999px; margin-bottom: 12px; }
+    .t-body ul { padding-left: 20px; color: var(--ink-2); font-size: 15.5px; display: flex; flex-direction: column; gap: 4px; }
+    .t-body li::marker { color: var(--gold); }
+    .t-side { text-align: right; }
+    .t-date { font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Thai', sans-serif; font-weight: 700; font-size: 14.5px; color: #8a6416; background: var(--gold-soft); display: inline-block; padding: 5px 14px; border-radius: 999px; white-space: nowrap; }
+    .t-count { margin-top: 10px; font-size: 13.5px; color: var(--mute); }
+
+    /* Filter */
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .chip {
+      padding: 9px 18px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card);
+      font-family: inherit; font-size: 14.5px; font-weight: 600; color: var(--ink-2); cursor: pointer; transition: all .15s;
+    }
+    .chip:hover { border-color: var(--navy); color: var(--navy); }
+    .chip.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+    /* Projects */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 24px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; cursor: pointer;
+      display: flex; flex-direction: column; transition: transform .25s, box-shadow .25s;
+    }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 22px 44px rgba(15,37,55,.12); }
+    .card .thumb { position: relative; height: 240px; overflow: hidden; background: #e9e4d8; }
+    .card .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .card:hover .thumb img { transform: scale(1.06); }
+    .badge { position: absolute; top: 14px; left: 14px; background: rgba(14,27,39,.88); color: #fff; font-size: 12.5px; font-weight: 600; padding: 5px 12px; border-radius: 999px; }
+    .card .body { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .card .co { font-size: 13px; font-weight: 600; color: #8a6416; line-height: 1.4; }
+    .card .meta-role { font-size: 12.5px; font-weight: 600; color: #1e40af; background: #e8efff; display: inline-block; padding: 2px 10px; border-radius: 999px; align-self: flex-start; }
+    .card h3 { font-size: 20px; line-height: 1.35; font-weight: 700; }
+    .card .summary { font-size: 14px; color: var(--ink-2); line-height: 1.55; }
+    .specs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .spec { font-size: 13.5px; font-weight: 500; color: var(--ink-2); background: #f4f1ea; padding: 5px 12px; border-radius: 10px; }
+    .card .more { margin-top: auto; padding-top: 6px; font-size: 14.5px; font-weight: 600; color: var(--navy); display: flex; align-items: center; gap: 6px; }
+    .card .more::after { content: "→"; transition: transform .2s; }
+    .card:hover .more::after { transform: translateX(5px); }
+
+    /* Skills */
+    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .skill { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 26px; }
+    .skill .ic { width: 44px; height: 44px; border-radius: 12px; background: var(--gold-soft); display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 14px; }
+    .skill h4 { font-size: 17.5px; margin-bottom: 8px; }
+    .skill p { font-size: 15px; color: var(--ink-2); }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .tag-pill { font-size: 13px; font-weight: 600; padding: 4px 11px; border-radius: 999px; background: #eef2f7; color: #264760; }
+    .tag-pill.ai { background: #e8efff; color: #1e40af; }
+
+    /* Footer */
+    footer { margin-top: 96px; background: var(--navy); color: #cbd5e1; padding: 64px 0 40px; }
+    footer .wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; }
+    footer h3 { color: #fff; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.2; margin-bottom: 12px; }
+    footer p { font-size: 16.5px; }
+    .f-links { display: flex; flex-direction: column; gap: 12px; }
+    .f-links a { display: flex; justify-content: space-between; padding: 16px 20px; border: 1px solid rgba(255,255,255,.16); border-radius: 16px; color: #fff; font-weight: 600; transition: background .15s; }
+    .f-links a:hover { background: rgba(255,255,255,.08); }
+    .f-links a span { color: var(--gold); }
+    .copy { grid-column: 1 / -1; margin-top: 24px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.12); font-size: 13.5px; color: #8fa3b5; }
+
+    /* Modal */
+    .modal { position: fixed; inset: 0; background: rgba(14,27,39,.7); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 24px; z-index: 100; }
+    .modal.open { display: flex; }
+    .sheet { background: #fff; border-radius: 28px; max-width: 980px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 34px; position: relative; }
+    .sheet .x { position: absolute; top: 18px; right: 18px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 20px; cursor: pointer; }
+    .sheet h3 { font-size: 28px; line-height: 1.3; margin: 6px 40px 8px 0; }
+    .sheet .meta-bar { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; color: var(--mute); margin-bottom: 12px; }
+    .sheet .meta-bar strong { color: var(--navy); }
+    .sheet .d { color: var(--ink-2); font-size: 16px; line-height: 1.7; margin-bottom: 16px; }
+    .sheet .detail-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; margin-top: 20px; padding: 20px; background: #faf8f4; border: 1px solid var(--line); border-radius: 18px; }
+    .sheet .detail-box h4 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .sheet .detail-box ul { padding-left: 18px; font-size: 14.5px; color: var(--ink-2); display: flex; flex-direction: column; gap: 6px; line-height: 1.55; }
+    .sheet .detail-box li::marker { color: var(--gold); }
+    .sheet .deliv-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .sheet .deliv-tag { font-size: 13px; font-weight: 600; padding: 4px 11px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--navy); }
+    .sheet .imgs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 20px; align-items: start; }
+    .sheet figure { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #fff; }
+    .sheet figure img { width: 100%; height: auto; max-height: 540px; object-fit: contain; display: block; background: #fff; cursor: zoom-in; transition: opacity .15s; }
+    .sheet figure img:hover { opacity: 0.92; }
+    .sheet figcaption { padding: 10px 14px; font-size: 13.5px; color: var(--mute); background: #faf8f4; border-top: 1px solid var(--line); }
+
+    /* Lightbox */
+    .lightbox { position: fixed; inset: 0; background: rgba(10, 18, 28, 0.92); display: none; align-items: center; justify-content: center; padding: 24px; z-index: 200; cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 95vw; max-height: 92vh; width: auto; height: auto; border-radius: 10px; box-shadow: 0 20px 50px rgba(0,0,0,.5); background: #fff; }
+
+    @media (max-width: 980px) {
+      .sheet .detail-grid { grid-template-columns: 1fr; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-photo { height: 400px; max-width: 420px; margin: 0 auto; width: 100%; }
+      .bento { grid-template-columns: repeat(2, 1fr); }
+      .t-item { grid-template-columns: 60px 1fr; }
+      .t-logo { width: 60px; height: 60px; }
+      .t-side { grid-column: 1 / -1; text-align: left; }
+      .skills { grid-template-columns: 1fr; }
+      footer .wrap { grid-template-columns: 1fr; }
+      .sheet .imgs { grid-template-columns: 1fr; }
+      .nav-links a:not(.cta) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap">
+      <a href="#top" class="logo">KITTIPHAT <i>YASEN</i></a>
+      <div class="nav-links">
+        <a href="#experience">ประสบการณ์</a>
+        <a href="#projects">ผลงาน</a>
+        <a href="#skills">ทักษะ</a>
+        <a class='cta' href='/resume'>Resume</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">วิศวกรควบคุม ระดับภาคีวิศวกร (กว.) • วิศวกรรมโยธา</div>
+        <h1>กิตติภัฏ <span>ยาเสน</span> (ไผ่)</h1>
+        <div class="role">Project Engineer</div>
+        <p class="lead">
+          วิศวกรโครงการสายงานอสังหาริมทรัพย์แนวราบ ประสบการณ์ 9 ปี ในการบริหารงานก่อสร้าง ควบคุมคุณภาพ (QC)
+          บริหารงบประมาณ (Budget &amp; Cash Flow) จัดซื้อจัดจ้าง ตรวจรับมอบบ้าน และดูแลบริการหลังการขาย
+          ทั้งรูปแบบงานก่อสร้างแบบ Precast และ Conventional
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn fill">ดูผลงานโครงการ</a>
+          <a class='btn line' href='/resume'>เปิด Resume (A4)</a>
+        </div>
+        <div class="contact-row">
+          <span><b>โทร</b>094-989-2990</span>
+          <span><b>อีเมล</b>kittiphat.yas@gmail.com</span>
+          <span><b>พื้นที่</b>ปทุมธานี</span>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="assets/profile.png" alt="Kittiphat Yasen" />
+        <div class="tag">วศ.บ. วิศวกรรมโยธา<small>มหาวิทยาลัยธรรมศาสตร์</small></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="bento">
+        <div class="stat"><div class="n">9<em>+ ปี</em></div><div class="l">ประสบการณ์วิศวกรรม</div></div>
+        <div class="stat"><div class="n">6<em> บริษัท</em></div><div class="l">อสังหาริมทรัพย์</div></div>
+        <div class="stat"><div class="n">10<em> โครงการ</em></div><div class="l">บ้านเดี่ยว / บ้านแฝด / ทาวน์โฮม</div></div>
+        <div class="stat"><div class="n">1,640<em>+</em></div><div class="l">ยูนิตที่รับผิดชอบ</div></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Experience</div>
+          <h2>เส้นทางการทำงาน<br />6 องค์กรอสังหาริมทรัพย์</h2>
+        </div>
+        <p>สรุปบทบาทหน้าที่และความรับผิดชอบ เรียงจากล่าสุดไปเก่าสุด</p>
+      </div>
+
+      <div class="timeline">
+        <article class="t-item">
+          <img class="t-logo" src="assets/logo-thanasiri.gif" alt="Thanasiri" />
+          <div class="t-body">
+            <h3>บริษัท ธนาสิริ กรุ๊ป จำกัด (มหาชน)</h3>
+            <span class="t-role">Project Engineer</span>
+            <ul>
+              <li>วางแผนและกำกับดูแลงานก่อสร้างบ้าน งานซ่อมแซม และระบบสาธารณูปโภค</li>
+              <li>ตรวจมาตรฐานคุณภาพทุกขั้นตอน ตรวจรับมอบ และส่งมอบบ้านพร้อมชุดกุญแจ</li>
+              <li>ดูแลงานแจ้งซ่อมใน-นอกประกัน และถอดแบบ-เสนอราคางานต่อเติม/จัดสวน</li>
+              <li>ดูแลทีมส่วนกลาง (รปภ. แม่บ้าน คนสวน) และทำ Daily/Weekly Report</li>
+            </ul>
+          </div>
+          <div class="t-side"><span class="t-date">พ.ค. 2569 – ต.ค. 2569</span><div class="t-count">1 โครงการ</div></div>
+        </article>
+
+        <article class="t-item">
+          <img class="t-logo" src="assets/logo-phuri.png" alt="Phuri Estate" />
+          <div class="t-body">
+            <h3>บริษัท ภูริ เอสเตท จำกัด</h3>
+            <span class="t-role">Project Engineer</span>
+            <ul>
+              <li>บริหารแผนงาน งบประมาณ (Cash Flow / Budget) ทีมงาน และผู้รับเหมา</li>
+              <li>จัดหาวัสดุ ร้านค้า ผู้รับเหมา ตรวจสอบใบเสนอราคา (Estimate / Memo)</li>
+              <li>ควบคุมต้นทุนก่อสร้างให้สอดคล้องกับยอดขาย-ยอดโอน</li>
+              <li>ตรวจรับบ้าน End Product &amp; QC และสรุปรายงานรายวัน/สัปดาห์/เดือน</li>
+            </ul>
+          </div>
+          <div class="t-side"><span class="t-date">พ.ย. 2566 – ม.ค. 2569</span><div class="t-count">4 โครงการ • Precast</div></div>
+        </article>
+
+        <article class="t-item">
+          <img class="t-logo" src="assets/logo-nc.png" alt="N.C. Housing" />
+          <div class="t-body">
+            <h3>บริษัท เอ็น.ซี. เฮ้าส์ซิ่ง จำกัด (มหาชน)</h3>
+            <span class="t-role">Site Engineer</span>
+            <ul>
+              <li>ควบคุมงานก่อสร้างบ้านทั้งระบบ Precast และ Conventional ตามมาตรฐาน QC</li>
+              <li>ตรวจรับบ้านร่วมกับลูกค้าก่อนโอน และงานสำรวจพื้นที่ข้างเคียง</li>
+              <li>ดูแลงานหลังการขาย (แจ้งซ่อม ปิดประกัน งานร้องเรียน)</li>
+            </ul>
+          </div>
+          <div class="t-side"><span class="t-date">ก.ย. 2563 – ก.พ. 2566</span><div class="t-count">2 โครงการ</div></div>
+        </article>
+
+        <article class="t-item">
+          <img class="t-logo" src="assets/logo-sammakorn.png" alt="Sammakorn" />
+          <div class="t-body">
+            <h3>บริษัท สัมมากร จำกัด (มหาชน)</h3>
+            <span class="t-role">Engineer</span>
+            <ul>
+              <li>จัดทำแผนก่อสร้าง Master Plan และควบคุมงานให้แล้วเสร็จตามแผน</li>
+              <li>ควบคุมงานซ่อมแซม (ประกันผู้รับเหมา, ก่อนโอน, บ้านลูกค้า, สาธารณูปโภค)</li>
+              <li>ตรวจ Shop Drawing &amp; BOQ ประสานงาน Supplier และตรวจใบเบิกผลงานผู้รับเหมา</li>
+            </ul>
+          </div>
+          <div class="t-side"><span class="t-date">มี.ค. 2562 – ก.ค. 2563</span><div class="t-count">2 โครงการ</div></div>
+        </article>
+
+        <article class="t-item">
+          <img class="t-logo" src="assets/logo-britania.png" alt="Britania" />
+          <div class="t-body">
+            <h3>บริษัท ออริจิ้น เฮ้าส์ จำกัด<br />(ปัจจุบัน บริษัท บริทาเนีย จำกัด (มหาชน))</h3>
+            <span class="t-role">Site Engineer</span>
+            <ul>
+              <li>ติดตามตรวจสอบความก้าวหน้าและคุณภาพผู้รับเหมาทุกขั้นตอน</li>
+              <li>ควบคุมวัสดุก่อสร้างและเครื่องมือภายในโครงการให้เพียงพอ</li>
+              <li>ตรวจสอบใบเบิกผลงาน และถอดปริมาณวัสดุทำ BOQ ประกอบแบบ</li>
+            </ul>
+          </div>
+          <div class="t-side"><span class="t-date">ก.ย. 2561 – มี.ค. 2562</span><div class="t-count">1 โครงการ • Precast</div></div>
+        </article>
+
+        <article class="t-item">
+          <img class="t-logo" src="assets/logo-perfect.png" alt="Property Perfect" />
+          <div class="t-body">
+            <h3>บริษัท เพอร์เฟค พรีแฟบ จำกัด<br />(ในเครือ บริษัท พร็อพเพอร์ตี้ เพอร์เฟค จำกัด (มหาชน))</h3>
+            <span class="t-role">Quality Control Engineer</span>
+            <ul>
+              <li>ดูแลกระบวนการผลิตและตรวจสอบคุณภาพแผ่นสำเร็จรูปพรีคาสท์ (Precast)</li>
+              <li>วางแผนการผลิตให้สอดคล้องกับงานติดตั้งหน้างาน และประสานงานผู้รับเหมา</li>
+              <li>สรุปรายงานการผลิตรายวัน/สัปดาห์/เดือน</li>
+            </ul>
+          </div>
+          <div class="t-side"><span class="t-date">มี.ค. 2560 – ก.ค. 2561</span><div class="t-count">โรงงาน Precast</div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Projects</div>
+          <h2>ผลงานโครงการที่รับผิดชอบ</h2>
+        </div>
+        <p>กรองตามบริษัทหรือระบบก่อสร้าง แล้วคลิกการ์ดเพื่อดูรายละเอียดและภาพหน้างานจริง</p>
+      </div>
+      <div class="filters" id="filters">
+        <button class="chip active" data-f="all">ทั้งหมด (10)</button>
+        <button class="chip" data-f="thanasiri">ธนาสิริ (1)</button>
+        <button class="chip" data-f="phuri">ภูริ เอสเตท (4)</button>
+        <button class="chip" data-f="nc">เอ็น.ซี. เฮ้าส์ซิ่ง (2)</button>
+        <button class="chip" data-f="sammakorn">สัมมากร (2)</button>
+        <button class="chip" data-f="britania">บริทาเนีย (1)</button>
+        <button class="chip" data-f="Precast">ระบบ Precast (8)</button>
+        <button class="chip" data-f="Conventional">ระบบ Conventional (4)</button>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Skills</div>
+          <h2>ทักษะ โปรแกรม และเทคโนโลยี AI</h2>
+        </div>
+        <p>เครื่องมือที่ใช้ปฏิบัติงานจริงในการบริหารโครงการ</p>
+      </div>
+      <div class="skills">
+        <div class="skill">
+          <div class="ic">💻</div>
+          <h4>Engineering &amp; Office Software</h4>
+          <p>โปรแกรมงานออกแบบ งานเอกสาร และระบบบริหารองค์กร</p>
+          <div class="tags"><span class="tag-pill">AutoCAD</span><span class="tag-pill">SketchUp</span><span class="tag-pill">Microsoft Office</span><span class="tag-pill">Epicor ERP</span></div>
+        </div>
+        <div class="skill">
+          <div class="ic">✨</div>
+          <h4>AI &amp; Productivity Tools</h4>
+          <p>ประยุกต์ใช้ AI ช่วยวิเคราะห์ข้อมูล จัดทำเอกสาร และเพิ่มประสิทธิภาพการทำงาน</p>
+          <div class="tags"><span class="tag-pill ai">Hermes Agent (AI)</span><span class="tag-pill ai">Antigravity (AI)</span></div>
+        </div>
+        <div class="skill">
+          <div class="ic">📋</div>
+          <h4>Project Control</h4>
+          <p>Master Plan, Weekly Report, Budget &amp; Cash Flow, Estimate/BOQ/Memo, QC Checklist &amp; Handover</p>
+          <div class="tags"><span class="tag-pill">Master Plan</span><span class="tag-pill">Budget</span><span class="tag-pill">BOQ</span><span class="tag-pill">QC</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div>
+        <h3>พร้อมร่วมงานในตำแหน่ง<br />Project Engineer</h3>
+        <p>ติดต่อ กิตติภัฏ ยาเสน (ไผ่) เพื่อพูดคุยเกี่ยวกับโอกาสร่วมงาน</p>
+      </div>
+      <div class="f-links">
+        <a href="tel:0949892990">094-989-2990 <span>โทร ↗</span></a>
+        <a href="mailto:kittiphat.yas@gmail.com">kittiphat.yas@gmail.com <span>อีเมล ↗</span></a>
+        <a href='/resume'>เปิดหน้า Resume (A4) <span>→</span></a>
+      </div>
+      <div class="copy">© Kittiphat Yasen — Project Engineer Portfolio</div>
+    </div>
+  </footer>
+
+  <div class="modal" id="modal">
+    <div class="sheet">
+      <button class="x" id="close">&times;</button>
+      <div class="co" id="mCo" style="font-weight:600;color:#8a6416;"></div>
+      <h3 id="mTitle"></h3>
+      <div class="meta-bar" id="mMeta"></div>
+      <p class="d" id="mDesc"></p>
+      <div class="specs" id="mSpecs"></div>
+      <div class="detail-grid">
+        <div class="detail-box">
+          <h4>ขอบเขตงานและความรับผิดชอบ (Scope of Work)</h4>
+          <ul id="mScope"></ul>
+        </div>
+        <div class="detail-box">
+          <h4>เอกสารและระบบงานที่รับผิดชอบ (Deliverables)</h4>
+          <div class="deliv-tags" id="mDeliv"></div>
+        </div>
+      </div>
+      <div class="imgs" id="mImgs"></div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <img id="lbImg" src="" alt="" />
+  </div>
+
+  <script>
+    const projects = [
+      {
+        key:'thanasiri', company:'บริษัท ธนาสิริ กรุ๊ป จำกัด (มหาชน)', role:'Project Engineer', period:'พ.ค. 2569 – ต.ค. 2569',
+        name:'ธนาเรสซิเดนซ์ บรมฯ-ปิ่นเกล้า', type:'บ้านเดี่ยว 2 ชั้น', system:'Conventional', area:'23 ไร่', units:'50 หลัง', price:'เริ่มต้น 15.9 ลบ.', budget:'งบ 318 ลบ.',
+        img:'assets/proj-thana-residence.png',
+        summary:'บริหารงานก่อสร้างบ้านเดี่ยวลักชัวรีระบบ Conventional ตรวจรับส่งมอบบ้าน งานแจ้งซ่อม และงานบริการต่อเติมครบวงจร',
+        desc:'โครงการบ้านเดี่ยวระดับลักชัวรี ย่านบรมราชชนนี–ปิ่นเกล้า ดูแลบริหารงานก่อสร้างระบบ Conventional แบบครบวงจร ตั้งแต่การวางแผนก่อสร้าง งานระบบสาธารณูปโภค การตรวจสอบคุณภาพทุกขั้นตอน ส่งมอบบ้านพร้อมชุดกุญแจ ดูแลงานแจ้งซ่อมทั้งใน-นอกประกัน ไปจนถึงการถอดแบบเสนอราคางานต่อเติมและบริหารทีมส่วนกลาง',
+        scope:[
+          'วางแผนและกำกับดูแลงานก่อสร้างบ้าน งานซ่อมแซม และงานระบบสาธารณูปโภคภายในโครงการให้เป็นไปตามเป้าหมาย',
+          'ตรวจสอบมาตรฐานคุณภาพบ้านทุกขั้นตอนการก่อสร้าง ดำเนินการตรวจรับมอบ และส่งมอบบ้านพร้อมชุดกุญแจแก่ลูกค้า',
+          'ดูแลและจัดการงานแจ้งซ่อมของลูกบ้านทั้งกรณีที่อยู่ในระยะประกันและนอกระยะประกัน',
+          'เสนอขายงานบริการเกี่ยวกับบ้านครบวงจรแก่ลูกบ้านเดิมและลูกค้าใหม่ (งานต่อเติม ตกแต่งภายใน จัดสวน) พร้อมถอดแบบและเสนอราคา',
+          'รักษาสภาพแวดล้อมโครงการให้พร้อมขายและกำกับดูแลทีมส่วนกลาง (รปภ. แม่บ้าน คนสวน)',
+          'สรุปข้อมูลและจัดทำ Daily / Weekly Report พร้อมรายงาน Site Walk นำเสนอในการประชุมร่วมกับผู้บริหาร'
+        ],
+        deliverables:['Daily Report งานก่อสร้าง','Daily Report งานแก้ไขบ้านก่อนโอน','รายงาน Site Walk','ประชาสัมพันธ์ลูกบ้าน','ถอดแบบ-เสนอราคางานต่อเติม','Weekly Report ผู้บริหาร'],
+        gallery:[
+          { src:'assets/proj-thana-residence.png', cap:'ภาพรวมโครงการ ธนาเรสซิเดนซ์ บรมฯ-ปิ่นเกล้า' },
+          { src:'assets/work-thana-1.png', cap:'Daily Report งานก่อสร้าง และงานแก้ไขบ้านก่อนโอน' },
+          { src:'assets/work-thana-2.png', cap:'รายงานความคืบหน้าประจำวัน (Daily Report)' },
+          { src:'assets/work-thana-3.png', cap:'รายงาน Site Walk และประชาสัมพันธ์ลูกบ้าน' },
+          { src:'assets/work-thana-4.png', cap:'ถอดแบบ เสนอราคางานต่อเติมแก่ลูกค้า' },
+          { src:'assets/doc-thana-1.png', cap:'ตัวอย่างรายงานสรุปผลการดำเนินงาน (Report 1)' },
+          { src:'assets/doc-thana-2.png', cap:'ตัวอย่างรายงานสรุปผลการดำเนินงาน (Report 2)' },
+          { src:'assets/doc-thana-3.png', cap:'ตัวอย่างรายงานสรุปผลการดำเนินงาน (Report 3)' },
+          { src:'assets/doc-thana-4.png', cap:'ตัวอย่างรายงานสรุปผลการดำเนินงาน (Report 4)' },
+          { src:'assets/doc-thana-5.png', cap:'ตัวอย่างรายงานสรุปผลการดำเนินงาน (Report 5)' }
+        ]
+      },
+      {
+        key:'phuri', company:'บริษัท ภูริ เอสเตท จำกัด', role:'Project Engineer', period:'พ.ย. 2566 – ม.ค. 2569',
+        name:'ภูริ สามโคก ปทุมธานี', type:'ทาวน์โฮม 2 ชั้น', system:'Precast', area:'16 ไร่', units:'167 หลัง', price:'เริ่มต้น 1.59 ลบ.', budget:'งบ 269 ลบ.',
+        img:'assets/proj-phuri-samkhok.jpeg',
+        summary:'วางแผนและบริหารโครงการทาวน์โฮม 167 หลัง ระบบ Precast คุมงบ Cash Flow จัดซื้อจัดจ้าง และ QC ก่อนส่งมอบ',
+        desc:'โครงการทาวน์โฮม 2 ชั้น ขนาด 167 หลัง งบประมาณ 269 ล้านบาท บริหารโครงการก่อสร้างระบบ Precast ทั้งด้านแผนงาน งบประมาณ ต้นทุนก่อสร้าง จัดหาวัสดุและผู้รับเหมา รวมถึงตรวจสอบคุณภาพ End Product ก่อนส่งมอบ',
+        scope:[
+          'วางแผนโครงการก่อสร้าง ทั้งแผนงานหลัก งบประมาณ (Cash Flow / Budget) อุปกรณ์ ทีมงาน และผู้รับเหมา',
+          'ติดตามความคืบหน้างานรายวันและภาพรวม (งานก่อสร้าง งานตรวจรับบ้าน งานบ้านพร้อมขาย งานซ่อมหลังโอน)',
+          'จัดหาวัสดุ อุปกรณ์ ร้านค้า ผู้รับเหมา และตรวจสอบใบเสนอราคาเพื่อจัดจ้างให้เหมาะสมกับงบประมาณ',
+          'ควบคุมต้นทุนการก่อสร้างและตรวจสอบงบประมาณค่าใช้จ่ายให้สอดคล้องกับยอดขาย–ยอดโอน',
+          'ตรวจสอบคุณภาพงานก่อนส่งมอบ (End Product & QC) และประสานงานหน่วยงานราชการที่เกี่ยวข้อง'
+        ],
+        deliverables:['Cash Flow & Budget','Memo & Estimate','QC End Product','Weekly Report','ใบเสนอราคาผู้รับเหมา'],
+        gallery:[
+          { src:'assets/proj-phuri-samkhok.jpeg', cap:'ภาพรวมโครงการ ภูริ สามโคก ปทุมธานี' },
+          { src:'assets/work-phuri-samkhok.png', cap:'งานก่อสร้างระบบ Precast หน้างานจริง' },
+          { src:'assets/work-phuri-samkhok-2.png', cap:'การควบคุมคุณภาพและงานสถาปัตยกรรม' },
+          { src:'assets/work-phuri-samkhok-3.png', cap:'ความคืบหน้างานโครงสร้างและงานระบบ' },
+          { src:'assets/work-phuri-samkhok-4.png', cap:'งานเก็บรายละเอียดและตรวจรับบ้าน' },
+          { src:'assets/work-phuri-samkhok-5.png', cap:'งานภูมิทัศน์และสภาพแวดล้อมโครงการ' },
+          { src:'assets/doc-phuri-cashflow.png', cap:'เอกสารควบคุมกระแสเงินสด (Cash Flow)' },
+          { src:'assets/doc-phuri-budget.png', cap:'เอกสารควบคุมงบประมาณโครงการ (Budget)' }
+        ]
+      },
+      {
+        key:'phuri', company:'บริษัท ภูริ เอสเตท จำกัด', role:'Project Engineer', period:'พ.ย. 2566 – ม.ค. 2569',
+        name:'ภูริ ไพร์ม สามโคก', type:'บ้านแฝด 2 ชั้น', system:'Precast', area:'14 ไร่', units:'84 หลัง', price:'เริ่มต้น 2.99 ลบ.', budget:'งบ 216 ลบ.',
+        img:'assets/proj-phuri-prime-samkhok.jpeg',
+        summary:'บริหารโครงการบ้านแฝด 84 หลัง ระบบ Precast ควบคุมต้นทุนให้สอดคล้องกับยอดขาย-โอน และงาน End Product',
+        desc:'โครงการบ้านแฝด 2 ชั้น จำนวน 84 หลัง งบประมาณ 216 ล้านบาท รับผิดชอบการวางแผนและบริหารโครงการก่อสร้างระบบ Precast ควบคุมคุณภาพงานตามหลักวิศวกรรม และบริหารงบประมาณโครงการ',
+        scope:[
+          'วางแผนและบริหารงานก่อสร้างบ้านแฝดระบบ Precast ทั้งแผนงาน งบประมาณ ทีมงาน และผู้รับเหมา',
+          'ควบคุมตรวจสอบการทำงานให้ได้ตามรูปแบบ คุณภาพตามมาตรฐานวิศวกรรม และแผนงานที่กำหนด',
+          'บริหารงานสำนักงาน เช่น ตรวจสอบแผนก่อสร้าง ยอดรายได้ ยอดโอน และรายงานความคืบหน้าโครงการ',
+          'ตรวจสอบคุณภาพบ้านพร้อมขาย (End Product) งานตรวจรับบ้าน และงานซ่อมหลังโอน'
+        ],
+        deliverables:['Cash Flow & Budget','Memo & Estimate','QC Checklist','Weekly Report'],
+        gallery:[
+          { src:'assets/proj-phuri-prime-samkhok.jpeg', cap:'ภาพรวมโครงการ ภูริ ไพร์ม สามโคก' },
+          { src:'assets/work-phuri-prime-samkhok.png', cap:'งานโครงสร้างและติดตั้งแผ่น Precast' },
+          { src:'assets/work-phuri-prime-samkhok-2.png', cap:'ความคืบหน้างานก่อสร้างหน้างานจริง' },
+          { src:'assets/work-phuri-prime-samkhok-3.png', cap:'งานตกแต่งและเก็บรายละเอียดภายนอก' },
+          { src:'assets/work-phuri-prime-samkhok-4.png', cap:'งานก่อสร้างและตรวจสอบมาตรฐาน QC' },
+          { src:'assets/work-phuri-prime-samkhok-5.png', cap:'งานระบบสาธารณูปโภคและถนนภายในโครงการ' },
+          { src:'assets/work-phuri-prime-samkhok-6.png', cap:'บ้านพร้อมขายและการส่งมอบ (End Product)' },
+          { src:'assets/doc-phuri-memo.png', cap:'ตัวอย่างเอกสาร Memo ขออนุมัติงาน' }
+        ]
+      },
+      {
+        key:'phuri', company:'บริษัท ภูริ เอสเตท จำกัด', role:'Project Engineer', period:'พ.ย. 2566 – ม.ค. 2569',
+        name:'ภูริ ไพร์ม วงแหวนกาญจนาฯ', type:'บ้านแฝด 2 ชั้น', system:'Precast', area:'13 ไร่', units:'76 หลัง', price:'เริ่มต้น 3.59 ลบ.', budget:'งบ 255 ลบ.',
+        img:'assets/proj-phuri-kanchana.jpeg',
+        summary:'บริหารโครงการบ้านแฝด 76 หลัง ระบบ Precast งบ 255 ลบ. จัดซื้อจัดจ้าง คุมต้นทุน และรายงานผู้บริหาร',
+        desc:'โครงการบ้านแฝด 2 ชั้น จำนวน 76 หลัง งบประมาณ 255 ล้านบาท บริหารจัดการแผนงานก่อสร้างระบบ Precast ควบคุมต้นทุน ตรวจสอบใบเสนอราคาผู้รับเหมา และรายงานความคืบหน้ารายวัน/สัปดาห์/เดือน',
+        scope:[
+          'บริหารโครงการก่อสร้างบ้านแฝดระบบ Precast ให้เป็นไปตามแผนงานและงบประมาณที่ได้รับอนุมัติ',
+          'จัดหาวัสดุ อุปกรณ์ ร้านค้า ผู้รับเหมา และตรวจสอบใบเสนอราคา (Estimate / Memo) เพื่อจัดจ้างงาน',
+          'ควบคุมการใช้ทุนการก่อสร้างและค่าใช้จ่ายโครงการให้สอดคล้องกับยอดขาย-ยอดโอน',
+          'จัดทำรายงานความคืบหน้า รายวัน / รายสัปดาห์ / รายเดือน นำเสนอในที่ประชุมผู้บังคับบัญชา'
+        ],
+        deliverables:['Budget Control','Estimate & Memo','QC Report','Weekly Report'],
+        gallery:[
+          { src:'assets/proj-phuri-kanchana.jpeg', cap:'ภาพรวมโครงการ ภูริ ไพร์ม วงแหวนกาญจนาฯ' },
+          { src:'assets/work-phuri-kanchana.png', cap:'งานก่อสร้างโครงการภูริ ไพร์ม วงแหวนกาญจนาฯ' },
+          { src:'assets/work-phuri-kanchana-2.png', cap:'งานตกแต่งและตรวจสอบคุณภาพก่อนส่งมอบ' },
+          { src:'assets/work-phuri-kanchana-3.png', cap:'งานก่อสร้างระบบ Precast หน้างาน' },
+          { src:'assets/work-phuri-kanchana-4.png', cap:'งานตรวจรับบ้านและความเรียบร้อยโครงการ' },
+          { src:'assets/work-phuri-kanchana-5.png', cap:'งานเก็บรายละเอียดก่อนส่งมอบลูกค้า' },
+          { src:'assets/doc-phuri-estimate.png', cap:'ตัวอย่างเอกสารประมาณราคา (Estimate)' }
+        ]
+      },
+      {
+        key:'phuri', company:'บริษัท ภูริ เอสเตท จำกัด', role:'Project Engineer', period:'พ.ย. 2566 – ม.ค. 2569',
+        name:'พัก ราชพฤกษ์ 346', type:'บ้านเดี่ยว 2 ชั้น', system:'Precast', area:'17 ไร่', units:'78 หลัง', price:'เริ่มต้น 6.99 ลบ.', budget:'งบ 325 ลบ.',
+        img:'assets/proj-phak-346.png',
+        summary:'บริหารโครงการบ้านเดี่ยว 78 หลัง งบ 325 ลบ. ระบบ Precast คุมคุณภาพ End Product และประสานงานภายนอก',
+        desc:'โครงการบ้านเดี่ยว 2 ชั้น จำนวน 78 หลัง งบประมาณสูงสุดของกลุ่ม 325 ล้านบาท ดูแลการวางแผนก่อสร้างระบบ Precast ควบคุมงบประมาณ คุณภาพงานก่อสร้าง งานตรวจรับบ้าน และประสานงานหน่วยงานภายนอก',
+        scope:[
+          'บริหารโครงการบ้านเดี่ยว 2 ชั้น ระบบ Precast มูลค่างบประมาณ 325 ล้านบาท ให้ได้ตามมาตรฐานวิศวกรรม',
+          'ติดตามงานก่อสร้าง งานตรวจรับบ้าน งานบ้านพร้อมขาย และงานซ่อมหลังโอนอย่างต่อเนื่อง',
+          'ตรวจสอบใบเสนอราคาผู้รับเหมา จัดซื้อจัดจ้าง และควบคุมงบประมาณค่าใช้จ่ายโครงการ',
+          'ประสานงานหน่วยงานราชการและบุคคลภายนอกที่เกี่ยวข้อง พร้อมจัดทำ Weekly Report'
+        ],
+        deliverables:['Master Budget (325 ลบ.)','Cash Flow','End Product QC','Weekly Report'],
+        gallery:[
+          { src:'assets/proj-phak-346.png', cap:'ภาพรวมโครงการ พัก ราชพฤกษ์ 346' },
+          { src:'assets/work-phak-346.png', cap:'งานก่อสร้างบ้านเดี่ยวระบบ Precast' },
+          { src:'assets/work-phak-346-2.png', cap:'งานตรวจสอบคุณภาพและเก็บรายละเอียดหน้างาน' },
+          { src:'assets/work-phak-346-3.png', cap:'งานสถาปัตยกรรมและการตกแต่งภายใน-นอก' },
+          { src:'assets/work-phak-346-4.png', cap:'ความคืบหน้างานก่อสร้างและงานระบบ' },
+          { src:'assets/work-phak-346-5.png', cap:'งานเตรียมบ้านพร้อมขายและตรวจรับมอบ' },
+          { src:'assets/doc-phuri-qc.png', cap:'ตัวอย่างเอกสารตรวจสอบคุณภาพ (QC Checklist)' },
+          { src:'assets/doc-phuri-weekly.png', cap:'ตัวอย่างรายงานความคืบหน้าประจำสัปดาห์ (Weekly Report)' }
+        ]
+      },
+      {
+        key:'nc', company:'บริษัท เอ็น.ซี. เฮ้าส์ซิ่ง จำกัด (มหาชน)', role:'Site Engineer', period:'ก.ย. 2563 – ก.พ. 2566',
+        name:'บ้านฟ้าทาวน์นี่ ปิ่นเกล้า-สาย 5', type:'ทาวน์โฮม 2 ชั้น', system:'Precast', area:'34 ไร่', units:'328 หลัง', price:'เริ่มต้น 2.79 ลบ.', budget:'จัดตั้งนิติฯ แล้ว',
+        img:'assets/proj-baanfah-theo.png',
+        summary:'ควบคุมงานก่อสร้างทาวน์โฮม 328 หลัง ระบบ Precast ตรวจรับบ้านกับลูกค้า และดูแลหลังการขายจนจัดตั้งนิติฯ',
+        desc:'โครงการทาวน์โฮมขนาดใหญ่ 328 หลัง บนพื้นที่ 34 ไร่ ควบคุมงานก่อสร้างระบบ Precast ตามแบบก่อสร้างและมาตรฐาน QC ตรวจรับบ้านร่วมกับลูกค้าก่อนโอน และดูแลงานหลังการขายจนโครงการจัดตั้งนิติบุคคลแล้วเสร็จ',
+        scope:[
+          'ควบคุมงานก่อสร้างบ้านระบบ Precast ควบคู่แผนงานก่อสร้างให้เป็นไปตามแบบก่อสร้างและมาตรฐาน QC',
+          'ดำเนินการตรวจรับบ้านร่วมกับลูกค้าก่อนโอนบ้าน และติดตามงานแก้ไขให้แล้วเสร็จตามกำหนด',
+          'ดูแลงานบริการหลังการขาย เช่น งานแจ้งซ่อม งานปิดประกัน และจัดการงานร้องเรียนของลูกบ้าน'
+        ],
+        deliverables:['แผนควบคุมงาน Precast','ใบตรวจรับบ้าน QC','รายงานปิดประกัน/ซ่อมหลังโอน'],
+        gallery:[
+          { src:'assets/proj-baanfah-theo.png', cap:'ซุ้มทางเข้าโครงการ บ้านฟ้าทาวน์นี่ ปิ่นเกล้า-สาย 5' },
+          { src:'assets/work-baanfah-towny.png', cap:'งานก่อสร้างระบบ Precast หน้างานจริง' },
+          { src:'assets/work-baanfah-towny-2.png', cap:'งานตรวจสอบคุณภาพและส่งมอบบ้าน' },
+          { src:'assets/work-baanfah-towny-3.png', cap:'งานโครงสร้างและงานสถาปัตยกรรมทาวน์โฮม' },
+          { src:'assets/work-baanfah-towny-4.png', cap:'งานระบบสาธารณูปโภคและพื้นที่ส่วนกลาง' },
+          { src:'assets/work-baanfah-towny-5.png', cap:'งานตรวจรับบ้านร่วมกับลูกค้าก่อนโอน' },
+          { src:'assets/work-baanfah-towny-6.png', cap:'งานบริการหลังการขายและการจัดตั้งนิติบุคคล' }
+        ]
+      },
+      {
+        key:'nc', company:'บริษัท เอ็น.ซี. เฮ้าส์ซิ่ง จำกัด (มหาชน)', role:'Site Engineer', period:'ก.ย. 2563 – ก.พ. 2566',
+        name:'บ้านฟ้ากรีนเนอรี่ ธีโอ ปิ่นเกล้า-เพชรเกษม', type:'ทาวน์โฮม / บ้านแฝด / บ้านเดี่ยว', system:'Precast / Conventional', area:'50 ไร่', units:'387 หลัง', price:'2.79 – 5.99 ลบ.', budget:'-',
+        img:'assets/proj-baanfah-towny.png',
+        summary:'ควบคุมงานก่อสร้าง 387 หลัง ทั้งระบบ Precast และ Conventional พร้อมงานสำรวจพื้นที่ข้างเคียงและหลังการขาย',
+        desc:'โครงการผสมผสานขนาดใหญ่ 50 ไร่ จำนวน 387 หลัง (ทาวน์โฮม ทาวน์โฮมแฝด บ้านแฝด และบ้านเดี่ยว 2 ชั้น) ควบคุมงานก่อสร้างทั้งระบบ Precast และ Conventional งานสำรวจพื้นที่ข้างเคียง และงานบริการหลังการขาย',
+        scope:[
+          'ควบคุมงานก่อสร้างทั้งรูปแบบ Precast และ Conventional ให้ตรงตามแบบก่อสร้างและมาตรฐาน QC',
+          'ปฏิบัติงานสำรวจพื้นที่ข้างเคียงโครงการ เพื่อวางแผนป้องกันผลกระทบและประสานงานหน้างาน',
+          'ตรวจรับบ้านร่วมกับลูกค้าก่อนโอน และดูแลงานแจ้งซ่อม–ปิดประกันหลังการขาย'
+        ],
+        deliverables:['รายงาน QC Precast & Conventional','รายงานสำรวจพื้นที่ข้างเคียง','เอกสารตรวจรับมอบบ้าน'],
+        gallery:[
+          { src:'assets/proj-baanfah-towny.png', cap:'ภาพรวมแบบบ้านโครงการ บ้านฟ้ากรีนเนอรี่ ธีโอ' },
+          { src:'assets/work-baanfah-theo.png', cap:'งานก่อสร้างหน้างาน บ้านฟ้ากรีนเนอรี่ ธีโอ' },
+          { src:'assets/work-baanfah-theo-2.png', cap:'งานตรวจสอบคุณภาพและพื้นที่หน้างาน' },
+          { src:'assets/work-baanfah-theo-3.jpeg', cap:'หน้างานก่อสร้างระบบ Precast & Conventional' },
+          { src:'assets/work-baanfah-theo-4.jpeg', cap:'งานโครงสร้างและงานระบบภายในโครงการ' },
+          { src:'assets/work-baanfah-theo-5.jpeg', cap:'งานเก็บรายละเอียดและตรวจสอบมาตรฐาน QC' },
+          { src:'assets/work-baanfah-theo-survey.png', cap:'งานสำรวจพื้นที่ข้างเคียงโครงการ' }
+        ]
+      },
+      {
+        key:'sammakorn', company:'บริษัท สัมมากร จำกัด (มหาชน)', role:'Engineer', period:'มี.ค. 2562 – ก.ค. 2563',
+        name:'สัมมากร รังสิต คลอง 7', type:'บ้านเดี่ยว 2 ชั้น', system:'Conventional', area:'88 ไร่', units:'288 หลัง', price:'เริ่มต้น 4.19 ลบ.', budget:'-',
+        img:'assets/proj-sammakorn-k7.png',
+        summary:'จัดทำ Master Plan คุมงานก่อสร้างบ้านเดี่ยว 288 หลัง ระบบ Conventional คุม Budget/Cash Flow และใช้ Epicor ERP',
+        desc:'โครงการบ้านเดี่ยวขนาดใหญ่ 88 ไร่ จำนวน 288 หลัง รับผิดชอบจัดทำ Master Plan ควบคุมงานก่อสร้างระบบ Conventional จัดทำงบประมาณประจำปี คุม Budget & Cash Flow ตรวจ Shop Drawing/BOQ และใช้ระบบ Epicor ERP',
+        scope:[
+          'จัดทำแผนก่อสร้าง Master Plan และควบคุมเร่งรัดงานก่อสร้างให้ได้มาตรฐานและแล้วเสร็จตามแผน',
+          'จัดทำงบประมาณประจำปี ควบคุม Budget และแผนการเงิน (Cash Flow) ของโครงการ',
+          'ตรวจสอบ Shop Drawing และ BOQ งานก่อสร้าง พร้อมสรรหาผู้รับเหมาและประสานงาน Supplier',
+          'ควบคุมงานซ่อมแซม (ประกันปีผู้รับเหมา, ก่อนโอน, บ้านลูกค้า, สาธารณูปโภค) และตรวจรับ–ส่งมอบบ้าน',
+          'ตรวจสอบใบเบิกผลงานผู้รับเหมา จัดทำ PR งานก่อสร้าง/ซ่อมแซม และเอกสารขออนุมัติในระบบ Epicor ERP'
+        ],
+        deliverables:['Master Plan','Budget & Cash Flow','Shop Drawing & BOQ','Epicor ERP (PR/สั่งสร้าง)','Weekly Report'],
+        gallery:[
+          { src:'assets/proj-sammakorn-k7.png', cap:'ภาพรวมโครงการ สัมมากร รังสิต คลอง 7' },
+          { src:'assets/work-sammakorn-k7.png', cap:'งานก่อสร้างบ้านเดี่ยวระบบ Conventional' },
+          { src:'assets/work-sammakorn-k7-2.png', cap:'งานตรวจสอบหน้างานและสาธารณูปโภค' },
+          { src:'assets/work-sammakorn-k7-3.png', cap:'งานโครงสร้างและงานก่ออิฐฉาบปูน' },
+          { src:'assets/work-sammakorn-k7-4.png', cap:'งานสถาปัตยกรรมและตกแต่งบ้านเดี่ยว' },
+          { src:'assets/work-sammakorn-k7-5.png', cap:'งานซ่อมแซมและตรวจสอบก่อนส่งมอบ' },
+          { src:'assets/work-sammakorn-k7-6.png', cap:'งานสาธารณูปโภคและพื้นที่ส่วนกลางโครงการ' },
+          { src:'assets/work-sammakorn-k7-7.png', cap:'การติดตามความคืบหน้าตามแผน Master Plan' }
+        ]
+      },
+      {
+        key:'sammakorn', company:'บริษัท สัมมากร จำกัด (มหาชน)', role:'Engineer', period:'มี.ค. 2562 – ก.ค. 2563',
+        name:'สัมมากร ไพรม์ 7', type:'บ้านเดี่ยว 2 ชั้น', system:'Precast / Conventional', area:'-', units:'-', price:'เริ่มต้น 8.8 ลบ.', budget:'-',
+        img:'assets/proj-sammakorn-prime7.png',
+        summary:'ควบคุมงานก่อสร้างบ้านเดี่ยวระดับบน (8.8 ลบ.+) ทั้งระบบ Precast และ Conventional พร้อมรายงานประจำสัปดาห์',
+        desc:'โครงการบ้านเดี่ยวระดับบน ราคาเริ่มต้น 8.8 ล้านบาท ควบคุมงานก่อสร้างทั้งระบบ Precast และ Conventional ประสานงานทุกฝ่ายและ Supplier ตรวจสอบเอกสารใบเบิกผลงาน และนำเสนอแผนงานประจำสัปดาห์',
+        scope:[
+          'ควบคุมงานก่อสร้างบ้านเดี่ยวระดับบนทั้งระบบ Precast และ Conventional ให้เป็นไปตามมาตรฐาน',
+          'ติดตามและแก้ไขปัญหาหน้างาน ประสานงานทุกฝ่ายรวมถึง Supplier ต่างๆ',
+          'ตรวจสอบเอกสารใบเบิกผลงานผู้รับเหมา เอกสารสั่งสร้าง และตรวจรับ–ส่งมอบบ้านแก่ลูกค้า',
+          'จัดทำรายงานความก้าวหน้าและนำเสนอแผนงานโครงการประจำสัปดาห์'
+        ],
+        deliverables:['Master Plan','ใบเบิกผลงานผู้รับเหมา','Shop Drawing & BOQ','Weekly Progress Report'],
+        gallery:[
+          { src:'assets/proj-sammakorn-prime7.png', cap:'ภาพรวมโครงการ สัมมากร ไพรม์ 7' },
+          { src:'assets/work-sammakorn-prime7.png', cap:'งานก่อสร้างโครงการ สัมมากร ไพรม์ 7' },
+          { src:'assets/work-sammakorn-prime7-2.png', cap:'งานตรวจสอบคุณภาพและรายละเอียดงาน' },
+          { src:'assets/work-sammakorn-prime7-3.png', cap:'งานโครงสร้างบ้านเดี่ยว Precast & Conventional' },
+          { src:'assets/work-sammakorn-prime7-4.png', cap:'งานสถาปัตยกรรมและการเก็บรายละเอียดก่อนโอน' },
+          { src:'assets/doc-sammakorn-1.png', cap:'ตัวอย่างเอกสารควบคุมงานโครงการ (Doc 1)' },
+          { src:'assets/doc-sammakorn-2.png', cap:'ตัวอย่างเอกสารควบคุมงานโครงการ (Doc 2)' }
+        ]
+      },
+      {
+        key:'britania', company:'บริษัท ออริจิ้น เฮ้าส์ จำกัด (ปัจจุบัน บริษัท บริทาเนีย จำกัด (มหาชน))', role:'Site Engineer', period:'ก.ย. 2561 – มี.ค. 2562',
+        name:'บริทาเนีย บางนา กม.12', type:'บ้านเดี่ยว 2 ชั้น', system:'Precast', area:'39 ไร่', units:'182 หลัง', price:'เริ่มต้น 5.59 ลบ.', budget:'-',
+        img:'assets/proj-britania-bangna.png',
+        summary:'ควบคุมงานก่อสร้างบ้านเดี่ยว 182 หลัง ระบบ Precast ตรวจ BOQ ถอดปริมาณวัสดุ และตรวจรับมอบบ้าน',
+        desc:'โครงการบ้านเดี่ยว 2 ชั้น บนพื้นที่ 39 ไร่ จำนวน 182 หลัง ควบคุมงานก่อสร้างระบบ Precast ตรวจสอบคุณภาพผู้รับเหมา ควบคุมวัสดุและเครื่องมือ ตรวจสอบ BOQ ถอดปริมาณวัสดุ และตรวจรับมอบส่งมอบบ้านแก่ลูกค้า',
+        scope:[
+          'วางแผนและติดตามตรวจสอบความก้าวหน้าในทุกขั้นตอนของโครงการให้เป็นไปตามแผนงานที่กำหนด',
+          'ตรวจสอบและติดตามการทำงานของผู้รับเหมาให้ได้คุณภาพและมาตรฐานตามขั้นตอนที่ถูกต้อง',
+          'ควบคุมวัสดุก่อสร้างและเครื่องมือภายในโครงการให้เพียงพอและพร้อมใช้งาน',
+          'ตรวจสอบ BOQ ให้ตรงกับแบบก่อสร้าง ถอดปริมาณวัสดุในแบบเพื่อจัดทำ BOQ ประกอบแบบ',
+          'ปฏิบัติงานสำนักงาน (ใบเบิกผลงานผู้รับเหมา ใบเบิก–รับวัสดุ) และตรวจรับมอบส่งมอบบ้านแก่ลูกค้า'
+        ],
+        deliverables:['BOQ ถอดปริมาณวัสดุ','ใบเบิกผลงานผู้รับเหมา','ใบเบิก-รับวัสดุ','ใบตรวจรับมอบบ้าน'],
+        gallery:[
+          { src:'assets/proj-britania-bangna.png', cap:'ภาพรวมโครงการ บริทาเนีย บางนา กม.12' },
+          { src:'assets/work-britania-bangna.png', cap:'งานก่อสร้างบ้านเดี่ยวระบบ Precast' },
+          { src:'assets/work-britania-bangna-2.jpeg', cap:'งานหน้างานและการตรวจสอบคุณภาพ' },
+          { src:'assets/work-britania-bangna-3.jpeg', cap:'แบบบ้านและสภาพแวดล้อมโครงการ' },
+          { src:'assets/work-britania-bangna-4.jpeg', cap:'รายละเอียดบ้านเดี่ยว 2 ชั้น โครงการบริทาเนีย' },
+          { src:'assets/work-britania-bangna-5.png', cap:'งานติดตามความก้าวหน้าผู้รับเหมาหน้างาน' },
+          { src:'assets/work-britania-bangna-6.jpeg', cap:'งานตรวจสอบความเรียบร้อยก่อนส่งมอบลูกค้า' }
+        ]
+      }
+    ];
+    const grid = document.getElementById('grid');
+    const modal = document.getElementById('modal');
+    const specsOf = p => [p.type, p.area !== '-' && p.units !== '-' ? p.area + ' • ' + p.units : '', p.price, p.budget !== '-' ? p.budget : ''].filter(Boolean);
+
+    function render(f = 'all') {
+      const list = projects.filter(p => f === 'all' ? true : (f === 'Precast' || f === 'Conventional') ? p.system.includes(f) : p.key === f);
+      grid.innerHTML = list.map(p => `
+        <article class="card" data-name="${p.name}">
+          <div class="thumb"><img src="${p.img}" alt="${p.name}" loading="lazy" /><span class="badge">${p.system}</span></div>
+          <div class="body">
+            <div class="co">${p.company}</div>
+            <span class="meta-role">${p.role} • ${p.period}</span>
+            <h3>${p.name}</h3>
+            <p class="summary">${p.summary}</p>
+            <div class="specs">${specsOf(p).map(s => `<span class="spec">${s}</span>`).join('')}</div>
+            <div class="more">ดูรายละเอียด ขอบเขตงาน และภาพหน้างาน</div>
+          </div>
+        </article>`).join('');
+    }
+    grid.addEventListener('click', e => {
+      const c = e.target.closest('.card'); if (!c) return;
+      const p = projects.find(x => x.name === c.dataset.name);
+      document.getElementById('mCo').textContent = p.company + ' • ' + p.system;
+      document.getElementById('mTitle').textContent = p.name;
+      document.getElementById('mMeta').innerHTML = `<span><strong>ตำแหน่ง:</strong> ${p.role}</span><span><strong>ช่วงเวลา:</strong> ${p.period}</span>`;
+      document.getElementById('mDesc').textContent = p.desc;
+      document.getElementById('mSpecs').innerHTML = specsOf(p).map(s => `<span class="spec">${s}</span>`).join('');
+      document.getElementById('mScope').innerHTML = p.scope.map(s => `<li>${s}</li>`).join('');
+      document.getElementById('mDeliv').innerHTML = p.deliverables.map(d => `<span class="deliv-tag">${d}</span>`).join('');
+      document.getElementById('mImgs').innerHTML = p.gallery.map(g => `<figure><img src="${g.src}" alt="${g.cap}" /><figcaption>${g.cap}</figcaption></figure>`).join('');
+      modal.classList.add('open');
+    });
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    document.getElementById('mImgs').addEventListener('click', e => {
+      const img = e.target.closest('img'); if (!img) return;
+      lbImg.src = img.src;
+      lightbox.classList.add('open');
+    });
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+    document.getElementById('close').onclick = () => modal.classList.remove('open');
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (lightbox.classList.contains('open')) lightbox.classList.remove('open');
+        else modal.classList.remove('open');
+      }
+    });
+    document.getElementById('filters').addEventListener('click', e => {
+      if (!e.target.classList.contains('chip')) return;
+      document.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      render(e.target.dataset.f);
+    });
+    render();
+  </script>
+</body>
+</html>

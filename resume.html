@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume - Kittiphat Yasen | Project Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0f2537;
+      --navy-soft: #1a3a54;
+      --accent: #c89b3c;
+      --accent-bg: #fdf6e7;
+      --text: #1e293b;
+      --muted: #475569;
+      --light-muted: #64748b;
+      --border: #e2e8f0;
+      --surface: #f8fafc;
+      --bg-outer: #eef2f6;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Thai', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-outer);
+      color: var(--text);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Floating Action Bar */
+    .action-bar {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      display: flex;
+      gap: 10px;
+      z-index: 100;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(15, 37, 55, 0.14);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(15, 37, 55, 0.22);
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    /* A4 Page Layout */
+    .pages-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px 56px;
+      gap: 28px;
+    }
+
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      background: var(--white);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Page 1 Header */
+    .hero-header {
+      background: linear-gradient(115deg, #fdf6e3 0%, #f7e9c8 55%, #efd9a6 100%);
+      color: var(--navy);
+      padding: 16px 28px 0;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .avatar-wrap {
+      width: 160px;
+      height: 172px;
+      flex-shrink: 0;
+      align-self: flex-end;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .avatar-wrap img {
+      width: 114%;
+      height: auto;
+      margin-top: -12px;
+      display: block;
+      filter: drop-shadow(0 8px 10px rgba(15, 37, 55, 0.18));
+    }
+
+    .hero-info {
+      flex: 1;
+      padding-bottom: 18px;
+    }
+
+    .hero-name-th {
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.4px;
+      color: var(--navy);
+    }
+
+    .hero-name-th span { color: var(--accent); }
+
+    .hero-name-en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--light-muted);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .hero-role {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 14px;
+      border-radius: 999px;
+      background: var(--accent-bg);
+      border: 1px solid #f0dca8;
+      color: #8f6815;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+    }
+
+    .contact-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 24px;
+      margin-top: 12px;
+      font-size: 13.8px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .contact-item.full-row {
+      flex-basis: 100%;
+    }
+
+    .contact-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* Page 1 Body Grid */
+    .page1-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 67mm 1fr;
+    }
+
+    .left-col {
+      background: #fbf6ea;
+      border-right: 1px solid #efe3c6;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .right-col {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .side-block h3 {
+      font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Thai', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--navy);
+      padding-bottom: 5px;
+      border-bottom: 2px solid var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px dashed #e2e8f0;
+      padding-bottom: 4px;
+    }
+
+    .kv-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .kv-k { color: var(--light-muted); }
+    .kv-v { font-weight: 600; color: var(--text); text-align: right; }
+
+    .edu-card {
+      margin-bottom: 10px;
+      font-size: 12.5px;
+    }
+    .edu-card:last-child { margin-bottom: 0; }
+    .edu-year {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: #8f6815;
+      background: var(--accent-bg);
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 4px;
+      margin-bottom: 3px;
+    }
+    .edu-school { font-weight: 700; color: var(--navy); }
+    .edu-major { color: var(--muted); font-size: 12px; }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      font-size: 11.8px;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      color: var(--navy);
+    }
+
+    .pill.highlight {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1e40af;
+      font-weight: 600;
+    }
+
+    .license-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12.3px;
+    }
+
+    .license-list li {
+      padding-left: 12px;
+      position: relative;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .license-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* Section Headings */
+    .sec-title {
+      font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Thai', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--navy);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sec-title .sec-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #8f6815;
+      text-transform: none;
+    }
+
+    .summary-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 8px;
+      padding: 12px 15px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .kpi-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .kpi-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .kpi-txt {
+      font-size: 11px;
+      color: var(--light-muted);
+      font-weight: 500;
+    }
+
+    /* Experience Block */
+    .exp-card {
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .exp-card:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .exp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .exp-company {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .exp-role {
+      font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Thai', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: #1e40af;
+      margin-top: 1px;
+    }
+
+    .exp-period {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #8f6815;
+      background: var(--accent-bg);
+      border: 1px solid #f0dca8;
+      padding: 2px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .exp-project-tag {
+      font-size: 12px;
+      color: var(--navy-soft);
+      background: #f1f5f9;
+      padding: 5px 10px;
+      border-radius: 6px;
+      margin: 6px 0 8px;
+      font-weight: 500;
+    }
+
+    .exp-ul {
+      padding-left: 18px;
+      font-size: 12.6px;
+      color: #334155;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .exp-ul li::marker {
+      color: var(--accent);
+    }
+
+    /* Page 2 Layout */
+    .page2-header {
+      background: linear-gradient(115deg, #fdf6e3 0%, #f7e9c8 100%);
+      color: var(--navy);
+      padding: 12px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--accent);
+      font-size: 13px;
+    }
+
+    .page2-header strong {
+      font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Thai', sans-serif;
+      letter-spacing: 0.4px;
+    }
+
+    .page2-body {
+      flex: 1;
+      padding: 22px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .proj-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.8px;
+    }
+
+    .proj-table th {
+      background: var(--navy);
+      color: var(--white);
+      text-align: left;
+      padding: 7px 10px;
+      font-weight: 600;
+    }
+
+    .proj-table td {
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--border);
+      color: #334155;
+    }
+
+    .proj-table tr:nth-child(even) td {
+      background: var(--surface);
+    }
+
+    @media print {
+      body { background: none; }
+      .action-bar { display: none !important; }
+      .pages-container { padding: 0; gap: 0; }
+      .a4-page {
+        box-shadow: none;
+        width: 210mm;
+        min-height: 297mm;
+        height: auto;
+        page-break-after: always;
+      }
+      .a4-page:last-child {
+        page-break-after: auto;
+      }
+      @page {
+        size: A4;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="action-bar">
+    <a class='btn btn-secondary' href='/portfolio'>ดู Portfolio ผลงาน</a>
+    <button class="btn btn-primary" onclick="window.print()">พิมพ์ / บันทึกเป็น PDF (3 หน้า A4)</button>
+  </div>
+
+  <div class="pages-container">
+    <!-- ==================== PAGE 1 ==================== -->
+    <section class="a4-page">
+      <header class="hero-header">
+        <div class="avatar-wrap">
+          <img src="assets/profile.png" alt="Kittiphat Yasen" />
+        </div>
+        <div class="hero-info">
+          <div class="hero-name-th">กิตติภัฏ <span>ยาเสน</span> (ไผ่)</div>
+          <div class="hero-name-en">KITTIPHAT YASEN</div>
+          <div class="hero-role">PROJECT ENGINEER</div>
+          <div class="contact-strip">
+            <span class="contact-item"><span class="contact-dot"></span>094-989-2990</span>
+            <span class="contact-item"><span class="contact-dot"></span>kittiphat.yas@gmail.com</span>
+            <span class="contact-item full-row"><span class="contact-dot"></span>189/78 ม.2 ต.บางเดื่อ อ.เมืองปทุมธานี จ.ปทุมธานี</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="page1-body">
+        <!-- LEFT COLUMN -->
+        <aside class="left-col">
+          <div class="side-block">
+            <h3>About Me</h3>
+            <div class="kv-list">
+              <div class="kv-row"><span class="kv-k">วันเดือนปีเกิด</span><span class="kv-v">28 ก.พ. 2535</span></div>
+              <div class="kv-row"><span class="kv-k">อายุ</span><span class="kv-v">34 ปี</span></div>
+              <div class="kv-row"><span class="kv-k">ส่วนสูง / น้ำหนัก</span><span class="kv-v">172 ซม. / 75 กก.</span></div>
+              <div class="kv-row"><span class="kv-k">สถานภาพ</span><span class="kv-v">โสด</span></div>
+              <div class="kv-row"><span class="kv-k">สถานภาพทางทหาร</span><span class="kv-v">ยกเว้น</span></div>
+              <div class="kv-row"><span class="kv-k">ภูมิลำเนา</span><span class="kv-v">จ.กำแพงเพชร</span></div>
+            </div>
+          </div>
+
+          <div class="side-block">
+            <h3>License</h3>
+            <ul class="license-list">
+              <li>ใบอนุญาตประกอบวิชาชีพวิศวกรรมควบคุม ระดับภาคีวิศวกร (กว. โยธา)</li>
+              <li>ใบอนุญาตขับขี่รถยนต์ส่วนบุคคล</li>
+            </ul>
+          </div>
+
+          <div class="side-block">
+            <h3>Education</h3>
+            <div class="edu-card">
+              <div class="edu-year">2553 – 2559</div>
+              <div class="edu-school">มหาวิทยาลัยธรรมศาสตร์</div>
+              <div class="edu-major">วิศวกรรมศาสตรบัณฑิต สาขาวิศวกรรมโยธา</div>
+            </div>
+            <div class="edu-card">
+              <div class="edu-year">2547 – 2552</div>
+              <div class="edu-school">โรงเรียนนวมินทราชูทิศ มัชฌิม</div>
+              <div class="edu-major">มัธยมศึกษาตอนต้น–ตอนปลาย (วิทย์-คณิต)</div>
+            </div>
+          </div>
+
+          <div class="side-block">
+            <h3>Software &amp; AI Skills</h3>
+            <div class="pill-list">
+              <span class="pill">AutoCAD</span>
+              <span class="pill">SketchUp</span>
+              <span class="pill">Microsoft Office</span>
+              <span class="pill">Epicor ERP</span>
+              <span class="pill highlight">Hermes Agent (AI)</span>
+              <span class="pill highlight">Antigravity (AI)</span>
+            </div>
+          </div>
+
+          <div class="side-block">
+            <h3>Core Competencies</h3>
+            <div class="pill-list">
+              <span class="pill">Precast &amp; Conventional</span>
+              <span class="pill">Master Plan</span>
+              <span class="pill">Budget &amp; Cash Flow</span>
+              <span class="pill">BOQ &amp; Estimate</span>
+              <span class="pill">QC &amp; Handover</span>
+              <span class="pill">After-Sales Service</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- RIGHT COLUMN -->
+        <main class="right-col">
+          <div>
+            <div class="sec-title">
+              <span>Professional Summary</span>
+              <span class="sec-sub">ประสบการณ์รวมกว่า 9 ปี ในสายงานอสังหาริมทรัพย์</span>
+            </div>
+            <div class="summary-box">
+              วิศวกรโครงการสายงานอสังหาริมทรัพย์แนวราบและโรงงานผลิตพรีคาสท์ ประสบการณ์ต่อเนื่องตั้งแต่ปี 2560–2569 กับองค์กรอสังหาริมทรัพย์ชั้นนำ 6 แห่ง
+              เชี่ยวชาญการบริหารโครงการบ้านเดี่ยว บ้านแฝด และทาวน์โฮม ทั้งระบบ <strong>Precast</strong> และ <strong>Conventional</strong>
+              ครอบคลุมการวางแผน Master Plan, ควบคุมงบประมาณ (Budget &amp; Cash Flow), จัดซื้อจัดจ้าง, ตรวจสอบคุณภาพ (QC),
+              ตรวจรับส่งมอบบ้าน งานหลังการขาย ตลอดจนการประยุกต์ใช้เครื่องมือ AI เพื่อเพิ่มประสิทธิภาพงานบริหารโครงการ
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-num">9+ ปี</div>
+              <div class="kpi-txt">ประสบการณ์วิศวกรรม</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-num">6 แห่ง</div>
+              <div class="kpi-txt">บริษัทอสังหาฯ ชั้นนำ</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-num">10+</div>
+              <div class="kpi-txt">โครงการที่รับผิดชอบ</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-num">1,640+</div>
+              <div class="kpi-txt">ยูนิตที่ดูแลส่งมอบ</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="sec-title">
+              <span>Work Experience</span>
+              <span class="sec-sub">หน้า 1 / 3</span>
+            </div>
+
+            <!-- 1. Thanasiri -->
+            <div class="exp-card">
+              <div class="exp-top">
+                <div>
+                  <div class="exp-company">บริษัท ธนาสิริ กรุ๊ป จำกัด (มหาชน)</div>
+                  <div class="exp-role">PROJECT ENGINEER</div>
+                </div>
+                <span class="exp-period">พ.ค. 2569 – ต.ค. 2569</span>
+              </div>
+              <div class="exp-project-tag">
+                <strong>โครงการ:</strong> ธนาเรสซิเดนซ์ บรมฯ-ปิ่นเกล้า (23 ไร่ • 50 หลัง • งบ 318 ลบ. • บ้านเดี่ยว 15.9 ลบ.+ • Conventional)
+              </div>
+              <ul class="exp-ul">
+                <li>วางแผนและควบคุมงานก่อสร้างบ้าน งานซ่อมแซม และงานสาธารณูปโภคภายในโครงการ</li>
+                <li>ตรวจสอบคุณภาพบ้านทุกขั้นตอน ตรวจรับมอบ และส่งมอบบ้านพร้อมชุดกุญแจแก่ลูกค้า</li>
+                <li>ดูแลงานแจ้งซ่อมหลังการขายทั้งในและนอกระยะประกัน พร้อมเสนอขายงานบริการครบวงจรแก่ลูกบ้านเดิมและลูกค้าใหม่ (งานต่อเติม จัดสวน ตกแต่งภายใน)</li>
+                <li>กำกับดูแลภาพรวมโครงการให้พร้อมขายและพร้อมบริการ รวมถึงบริหารทีมส่วนกลาง (รปภ. แม่บ้าน คนสวน) และจัดทำ Daily / Weekly Report นำเสนอผู้บริหาร</li>
+              </ul>
+            </div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2 ==================== -->
+    <section class="a4-page">
+      <div class="page2-header">
+        <strong>กิตติภัฏ ยาเสน (KITTIPHAT YASEN) — PROJECT ENGINEER</strong>
+        <span>094-989-2990 &nbsp;|&nbsp; kittiphat.yas@gmail.com</span>
+      </div>
+
+      <div class="page2-body">
+        <div>
+          <div class="sec-title">
+            <span>Work Experience (Continued)</span>
+            <span class="sec-sub">หน้า 2 / 3</span>
+          </div>
+
+          <!-- 2. Phuri Estate -->
+          <div class="exp-card">
+            <div class="exp-top">
+              <div>
+                <div class="exp-company">บริษัท ภูริ เอสเตท จำกัด</div>
+                <div class="exp-role">PROJECT ENGINEER</div>
+              </div>
+              <span class="exp-period">พ.ย. 2566 – ม.ค. 2569</span>
+            </div>
+            <div class="exp-project-tag">
+              <strong>รับผิดชอบบริหาร 4 โครงการ (405 หลัง • งบรวม 1,065 ลบ. • Precast):</strong> ภูริ สามโคก (167 หลัง), ภูริ ไพร์ม สามโคก (84 หลัง), ภูริ ไพร์ม วงแหวนกาญจนาฯ (76 หลัง), พัก ราชพฤกษ์ 346 (78 หลัง)
+            </div>
+            <ul class="exp-ul">
+              <li>วางแผนและบริหารโครงการก่อสร้าง ทั้งแผนงาน งบประมาณ อุปกรณ์ ทีมงาน และผู้รับเหมาให้เป็นไปตามหลักวิศวกรรมและงบประมาณที่ได้รับอนุมัติ</li>
+              <li>ควบคุมต้นทุนการก่อสร้างและบริหารงานสำนักงาน (ตรวจสอบแผนก่อสร้าง ยอดรายได้ ยอดโอน และรายงานความคืบหน้าโครงการ)</li>
+              <li>จัดหาวัสดุ ร้านค้า ผู้รับเหมา ตรวจสอบใบเสนอราคา และประสานงานหน่วยงานราชการหรือบุคคลภายนอกที่เกี่ยวข้อง</li>
+            </ul>
+          </div>
+
+          <!-- 3. NC Housing -->
+          <div class="exp-card">
+            <div class="exp-top">
+              <div>
+                <div class="exp-company">บริษัท เอ็น.ซี. เฮ้าส์ซิ่ง จำกัด (มหาชน)</div>
+                <div class="exp-role">SITE ENGINEER</div>
+              </div>
+              <span class="exp-period">ก.ย. 2563 – ก.พ. 2566</span>
+            </div>
+            <div class="exp-project-tag">
+              <strong>โครงการ:</strong> บ้านฟ้าทาวน์นี่ ปิ่นเกล้า-สาย 5 (34 ไร่ • 328 หลัง • Precast) &amp; บ้านฟ้ากรีนเนอรี่ ธีโอ ปิ่นเกล้า-เพชรเกษม (50 ไร่ • 387 หลัง • Precast &amp; Conventional)
+            </div>
+            <ul class="exp-ul">
+              <li>ควบคุมงานก่อสร้างบ้านทั้งระบบ Precast และ Conventional ควบคู่แผนงานก่อสร้างให้เป็นไปตามแบบและมาตรฐาน QC</li>
+              <li>ตรวจรับบ้านร่วมกับลูกค้าก่อนโอนบ้าน และสำรวจพื้นที่ข้างเคียง</li>
+              <li>ดูแลงานหลังการขาย เช่น งานแจ้งซ่อม งานปิดประกัน และงานร้องเรียน</li>
+            </ul>
+          </div>
+
+          <!-- 4. Sammakorn -->
+          <div class="exp-card">
+            <div class="exp-top">
+              <div>
+                <div class="exp-company">บริษัท สัมมากร จำกัด (มหาชน)</div>
+                <div class="exp-role">ENGINEER</div>
+              </div>
+              <span class="exp-period">มี.ค. 2562 – ก.ค. 2563</span>
+            </div>
+            <div class="exp-project-tag">
+              <strong>โครงการ:</strong> สัมมากร รังสิต คลอง 7 (88 ไร่ • 288 หลัง • Conventional) &amp; สัมมากร ไพรม์ 7 (บ้านเดี่ยว 8.8 ลบ.+ • Precast &amp; Conventional)
+            </div>
+            <ul class="exp-ul">
+              <li>จัดทำแผนก่อสร้าง Master Plan ควบคุมงานก่อสร้างให้ได้มาตรฐาน ติดตามเร่งรัดงาน และแก้ไขปัญหาหน้างาน</li>
+              <li>จัดทำงบประมาณประจำปี คุม Budget และแผนการเงิน (Cash Flow) ของโครงการ พร้อมจัดทำรายงานความก้าวหน้าและนำเสนอแผนงานประจำสัปดาห์</li>
+              <li>ตรวจสอบ Shop Drawing และ BOQ งานก่อสร้าง สรรหาผู้รับเหมา ประสานงาน Supplier และตรวจสอบใบเบิกผลงานผู้รับเหมา</li>
+              <li>ควบคุมงานซ่อมแซม (ประกันปีผู้รับเหมา, ก่อนโอน, บ้านลูกค้า, สาธารณูปโภค) ตรวจรับ-ส่งมอบบ้าน และดูแลงานเอกสาร/PR ในระบบ <strong>Epicor ERP</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3 ==================== -->
+    <section class="a4-page">
+      <div class="page2-header">
+        <strong>กิตติภัฏ ยาเสน (KITTIPHAT YASEN) — PROJECT ENGINEER</strong>
+        <span>094-989-2990 &nbsp;|&nbsp; kittiphat.yas@gmail.com</span>
+      </div>
+
+      <div class="page2-body">
+        <div>
+          <div class="sec-title">
+            <span>Work Experience (Continued)</span>
+            <span class="sec-sub">หน้า 3 / 3</span>
+          </div>
+
+          <!-- 5. Origin / Britania -->
+          <div class="exp-card">
+            <div class="exp-top">
+              <div>
+                <div class="exp-company">บริษัท ออริจิ้น เฮ้าส์ จำกัด (ปัจจุบัน บริษัท บริทาเนีย จำกัด (มหาชน))</div>
+                <div class="exp-role">SITE ENGINEER</div>
+              </div>
+              <span class="exp-period">ก.ย. 2561 – มี.ค. 2562</span>
+            </div>
+            <div class="exp-project-tag">
+              <strong>โครงการ:</strong> บริทาเนีย บางนา กม.12 (39 ไร่ • 182 หลัง • บ้านเดี่ยว 5.59 ลบ.+ • Precast)
+            </div>
+            <ul class="exp-ul">
+              <li>วางแผนโครงการก่อสร้าง ทั้งแผนงาน งบประมาณ อุปกรณ์ ทีมงาน และติดตามตรวจสอบความก้าวหน้าตามแผนที่กำหนด</li>
+              <li>ตรวจสอบการทำงานของผู้รับเหมาให้ได้คุณภาพและมาตรฐานตามขั้นตอนที่ถูกต้อง</li>
+              <li>ตรวจสอบ BOQ ให้ตรงกับแบบก่อสร้าง ถอดปริมาณวัสดุเพื่อทำ BOQ ประกอบแบบ และปฏิบัติงานสำนักงาน (ใบเบิกผลงาน/วัสดุ)</li>
+            </ul>
+          </div>
+
+          <!-- 6. Perfect Prefab -->
+          <div class="exp-card">
+            <div class="exp-top">
+              <div>
+                <div class="exp-company">บริษัท เพอร์เฟค พรีแฟบ จำกัด (ในเครือ บริษัท พร็อพเพอร์ตี้ เพอร์เฟค จำกัด (มหาชน))</div>
+                <div class="exp-role">QUALITY CONTROL ENGINEER</div>
+              </div>
+              <span class="exp-period">มี.ค. 2560 – ก.ค. 2561</span>
+            </div>
+            <ul class="exp-ul">
+              <li>ดูแลกระบวนการผลิตและตรวจสอบคุณภาพชิ้นงานแผ่นสำเร็จรูปพรีคาสท์ (Precast) ให้ได้ตามมาตรฐาน</li>
+              <li>วางแผนกระบวนการผลิตให้สอดคล้องกับงานติดตั้งหน้างาน พร้อมประสานงานผู้รับเหมาและจัดทำปริมาณอุปกรณ์ในกระบวนการผลิต</li>
+              <li>สรุปรายงานการผลิตประจำวัน ประจำสัปดาห์ และประจำเดือน</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Project Summary Table -->
+        <div>
+          <div class="sec-title">
+            <span>Project Portfolio Summary</span>
+            <span class="sec-sub">สรุปโครงการอสังหาริมทรัพย์ที่รับผิดชอบ (10 โครงการ)</span>
+          </div>
+          <table class="proj-table">
+            <thead>
+              <tr>
+                <th>โครงการ</th>
+                <th>บริษัท</th>
+                <th>รูปแบบบ้าน</th>
+                <th>ระบบก่อสร้าง</th>
+                <th>ขนาด / ยูนิต</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ธนาเรสซิเดนซ์ บรมฯ-ปิ่นเกล้า</strong></td>
+                <td>ธนาสิริ กรุ๊ป</td>
+                <td>บ้านเดี่ยว 2 ชั้น (15.9 ลบ.+)</td>
+                <td>Conventional</td>
+                <td>23 ไร่ / 50 หลัง</td>
+              </tr>
+              <tr>
+                <td><strong>ภูริ สามโคก ปทุมธานี</strong></td>
+                <td>ภูริ เอสเตท</td>
+                <td>ทาวน์โฮม 2 ชั้น (1.59 ลบ.+)</td>
+                <td>Precast</td>
+                <td>16 ไร่ / 167 หลัง</td>
+              </tr>
+              <tr>
+                <td><strong>ภูริ ไพร์ม สามโคก</strong></td>
+                <td>ภูริ เอสเตท</td>
+                <td>บ้านแฝด 2 ชั้น (2.99 ลบ.+)</td>
+                <td>Precast</td>
+                <td>14 ไร่ / 84 หลัง</td>
+              </tr>
+              <tr>
+                <td><strong>ภูริ ไพร์ม วงแหวนกาญจนาฯ</strong></td>
+                <td>ภูริ เอสเตท</td>
+                <td>บ้านแฝด 2 ชั้น (3.59 ลบ.+)</td>
+                <td>Precast</td>
+                <td>13 ไร่ / 76 หลัง</td>
+              </tr>
+              <tr>
+                <td><strong>พัก ราชพฤกษ์ 346</strong></td>
+                <td>ภูริ เอสเตท</td>
+                <td>บ้านเดี่ยว 2 ชั้น (6.99 ลบ.+)</td>
+                <td>Precast</td>
+                <td>17 ไร่ / 78 หลัง</td>
+              </tr>
+              <tr>
+                <td><strong>บ้านฟ้าทาวน์นี่ ปิ่นเกล้า-สาย 5</strong></td>
+                <td>เอ็น.ซี. เฮ้าส์ซิ่ง</td>
+                <td>ทาวน์โฮม 2 ชั้น (2.79 ลบ.+)</td>
+                <td>Precast</td>
+                <td>34 ไร่ / 328 หลัง</td>
+              </tr>
+              <tr>
+                <td><strong>บ้านฟ้ากรีนเนอรี่ ธีโอ ปิ่นเกล้าฯ</strong></td>
+                <td>เอ็น.ซี. เฮ้าส์ซิ่ง</td>
+                <td>ทาวน์โฮม / แฝด / เดี่ยว</td>
+                <td>Precast / Conv.</td>
+                <td>50 ไร่ / 387 หลัง</td>
+              </tr>
+              <tr>
+                <td><strong>สัมมากร รังสิต คลอง 7</strong></td>
+                <td>สัมมากร</td>
+                <td>บ้านเดี่ยว 2 ชั้น (4.19 ลบ.+)</td>
+                <td>Conventional</td>
+                <td>88 ไร่ / 288 หลัง</td>
+              </tr>
+              <tr>
+                <td><strong>สัมมากร ไพรม์ 7</strong></td>
+                <td>สัมมากร</td>
+                <td>บ้านเดี่ยว 2 ชั้น (8.8 ลบ.+)</td>
+                <td>Precast / Conv.</td>
+                <td>-</td>
+              </tr>
+              <tr>
+                <td><strong>บริทาเนีย บางนา กม.12</strong></td>
+                <td>ออริจิ้น / บริทาเนีย</td>
+                <td>บ้านเดี่ยว 2 ชั้น (5.59 ลบ.+)</td>
+                <td>Precast</td>
+                <td>39 ไร่ / 182 หลัง</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
